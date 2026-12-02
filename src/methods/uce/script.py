@@ -226,6 +226,10 @@ processed_test, num_cells, num_genes = process_raw_anndata(
 print(processed_test, flush=True)
 
 print("\n>>> Generating test data indexes...", flush=True)
+model_args["name"] = "input_test"
+model_args["pe_idx_path"] = os.path.join(work_dir.name, "input_test_pe_row_idxs.pt")
+model_args["chroms_path"] = os.path.join(work_dir.name, "input_test_chroms.pkl")
+model_args["starts_path"] = os.path.join(work_dir.name, "input_test_starts.pkl")
 pe_row_idxs, dataset_chroms, dataset_pos = adata_path_to_prot_chrom_starts(
     processed_test, species, spec_pe_genes, gene_to_chrom_pos, offset
 )
@@ -249,7 +253,9 @@ run_eval(
     accelerator=accelerator,
     args=model_parameters,
 )
-embedded_test = ad.read_h5ad(os.path.join(model_args["dir"], "input_uce_adata.h5ad"))
+embedded_test = ad.read_h5ad(
+    os.path.join(model_args["dir"], f"{model_args['name']}_uce_adata.h5ad")
+)
 print(embedded_test, flush=True)
 
 print("\n>>> Classifying test data...", flush=True)
